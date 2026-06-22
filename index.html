@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTELL PRO — Ultimate Financial Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0050D2;
+            --primary-light: #E8F0FE;
+            --primary-dark: #003A9E;
+            --secondary: #00C8A8;
+            --accent: #FF6B35;
+            --gold: #FFD700;
+            --bg: #F0F4F9;
+            --card-bg: #FFFFFF;
+            --text-primary: #1A1F36;
+            --text-secondary: #5A6A85;
+            --text-light: #A0AEC0;
+            --shadow: 0 8px 30px rgba(0,80,210,0.08);
+            --shadow-hover: 0 12px 48px rgba(0,80,210,0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            --gradient-start: #0050D2;
+            --gradient-end: #00C8A8;
+            --danger: #E53E3E;
+            --warning: #ED8936;
+            --success: #38A169;
+            --info: #3182CE;
+        }
+        [data-theme="dark"] {
+            --primary: #6C63FF;
+            --primary-light: #2A2A4A;
+            --primary-dark: #3F37C9;
+            --secondary: #4CC9F0;
+            --accent: #F72585;
+            --gold: #FFD700;
+            --bg: #0A0E1A;
+            --card-bg: #141B2D;
+            --text-primary: #E8EDF5;
+            --text-secondary: #8892A8;
+            --text-light: #4A5568;
+            --shadow: 0 8px 30px rgba(0,0,0,0.4);
+            --shadow-hover: 0 12px 48px rgba(0,0,0,0.6);
+            --gradient-start: #6C63FF;
+            --gradient-end: #4CC9F0;
+        }
+        [data-theme="ocean"] {
+            --primary: #0077B6;
+            --primary-light: #CAF0F8;
+            --primary-dark: #023E8A;
+            --secondary: #00B4D8;
+            --accent: #F77F00;
+            --bg: #E3F2FD;
+            --card-bg: #FFFFFF;
+            --text-primary: #023E8A;
+            --text-secondary: #0077B6;
+            --text-light: #90CAF9;
+            --gradient-start: #0077B6;
+            --gradient-end: #00B4D8;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text-primary); min-height:100vh; padding:10px; transition:var(--transition); }
+        .app-container { max-width:1400px; margin:0 auto; }
+        .navbar { background:var(--card-bg); border-radius:var(--radius); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow); margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+        .logo { display:flex; align-items:center; gap:10px; font-weight:900; font-size:22px; color:var(--primary); text-decoration:none; cursor:pointer; }
+        .logo i { font-size:24px; background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); color:white; padding:6px 8px; border-radius:var(--radius-sm); }
+        .logo span { background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .logo .pro { font-size:10px; background:var(--accent); color:white; -webkit-text-fill-color:white; padding:2px 10px; border-radius:50px; margin-left:6px; }
+        .nav-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+        .nav-btn { background:var(--bg); border:none; padding:6px 12px; border-radius:50px; font-family:'Inter',sans-serif; font-weight:600; font-size:11px; color:var(--text-primary); cursor:pointer; transition:var(--transition); display:flex; align-items:center; gap:4px; }
+        .nav-btn:hover { background:var(--primary-light); color:var(--primary); }
+        .theme-selector select { padding:6px 30px 6px 14px; border:2px solid var(--text-light); border-radius:50px; background:var(--bg); font-family:'Inter',sans-serif; font-weight:600; font-size:11px; color:var(--text-primary); cursor:pointer; transition:var(--transition); appearance:none; -webkit-appearance:none; }
+        .theme-selector { position:relative; }
+        .theme-selector::after { content:'▼'; position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:10px; color:var(--text-secondary); pointer-events:none; }
+        .user-profile { display:flex; align-items:center; gap:8px; cursor:pointer; padding:4px 12px 4px 4px; border-radius:50px; background:var(--bg); transition:var(--transition); }
+        .user-profile:hover { background:var(--primary-light); }
+        .user-profile .avatar { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; }
+        .user-profile .user-name { font-weight:600; font-size:13px; }
+        .tabs { display:flex; gap:3px; flex-wrap:wrap; margin-bottom:14px; background:var(--card-bg); padding:6px 10px; border-radius:var(--radius); box-shadow:var(--shadow); }
+        .tab-btn { padding:6px 12px; border:none; border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-weight:600; font-size:11px; color:var(--text-secondary); background:transparent; cursor:pointer; transition:var(--transition); white-space:nowrap; }
+        .tab-btn:hover { background:var(--bg); color:var(--text-primary); }
+        .tab-btn.active { background:var(--primary); color:white; }
+        .tab-content { display:none; animation:fadeIn 0.3s ease; }
+        .tab-content.active { display:block; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+        .card { background:var(--card-bg); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); border:1px solid rgba(0,80,210,0.04); margin-bottom:12px; transition:var(--transition); }
+        .card:hover { box-shadow:var(--shadow-hover); }
+        .card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px; }
+        .card-header h3 { font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+        .card-header .badge { background:var(--accent); color:white; padding:2px 10px; border-radius:50px; font-size:10px; font-weight:700; }
+        .badge.gold { background:var(--gold); color:#000; }
+        .badge.green { background:var(--success); color:white; }
+        .badge.red { background:var(--danger); color:white; }
+        .badge.purple { background:#7B4CE8; color:white; }
+        .badge.unique { background:linear-gradient(135deg,#7B4CE8,#F72585); color:white; }
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+        .stat-card { background:var(--card-bg); border-radius:var(--radius); padding:12px; box-shadow:var(--shadow); cursor:pointer; transition:var(--transition); border-left:4px solid var(--primary); }
+        .stat-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+        .stat-card .label { font-size:11px; font-weight:500; color:var(--text-secondary); display:flex; align-items:center; gap:4px; }
+        .stat-card .value { font-size:20px; font-weight:800; margin-top:4px; }
+        .stat-card .change { font-size:10px; font-weight:600; padding:2px 10px; border-radius:50px; display:inline-block; margin-top:4px; }
+        .change.positive { color:var(--success); background:#E6F9F4; }
+        .change.negative { color:var(--danger); background:#FFF0EB; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+        @media(max-width:1024px){ .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; } }
+        @media(max-width:600px){ .stats-grid { grid-template-columns:1fr 1fr; } }
+        @media(max-width:420px){ .stats-grid { grid-template-columns:1fr; } }
+        .tx-list { max-height:300px; overflow-y:auto; }
+        .tx-item { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:var(--radius-sm); transition:var(--transition); cursor:pointer; }
+        .tx-item:hover { background:var(--bg); }
+        .tx-item .icon { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+        .icon.blue { background:var(--primary-light); color:var(--primary); }
+        .icon.green { background:#E6F9F4; color:var(--success); }
+        .icon.orange { background:#FFF0EB; color:var(--accent); }
+        .icon.purple { background:#F0EBFF; color:#7B4CE8; }
+        .icon.red { background:#FDE8EA; color:var(--danger); }
+        .tx-item .details { flex:1; }
+        .tx-item .details .title { font-weight:600; font-size:12px; }
+        .tx-item .details .meta { font-size:10px; color:var(--text-secondary); }
+        .tx-item .amount { font-weight:700; font-size:13px; }
+        .amount.positive { color:var(--success); }
+        .amount.negative { color:var(--danger); }
+        .unique-feature { background:var(--bg); border-radius:var(--radius-sm); padding:12px; border-left:4px solid var(--primary); transition:var(--transition); cursor:pointer; margin-bottom:6px; }
+        .unique-feature:hover { transform:translateX(4px); box-shadow:var(--shadow-hover); }
+        .unique-feature .title { font-weight:700; font-size:13px; display:flex; align-items:center; gap:6px; }
+        .unique-feature .title .tag { font-size:8px; background:var(--accent); color:white; padding:1px 8px; border-radius:50px; }
+        .unique-feature .desc { font-size:11px; color:var(--text-secondary); margin-top:2px; }
+        .unique-feature .saving { font-size:11px; color:var(--success); font-weight:600; margin-top:2px; }
+        .calc-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+        @media(max-width:1024px){ .calc-grid { grid-template-columns:1fr 1fr; } }
+        @media(max-width:600px){ .calc-grid { grid-template-columns:1fr; } }
+        .calc-input { display:flex; flex-direction:column; gap:2px; }
+        .calc-input label { font-weight:600; font-size:11px; }
+        .calc-input input, .calc-input select { padding:5px 8px; border:1px solid var(--text-light); border-radius:var(--radius-sm); font-family:'Inter',sans-serif; background:var(--bg); color:var(--text-primary); font-size:12px; }
+        .calc-result { background:var(--bg); border-radius:var(--radius-sm); padding:10px; text-align:center; margin-top:6px; }
+        .calc-result .big { font-size:22px; font-weight:800; color:var(--primary); }
+        .calc-result .small { font-size:12px; color:var(--text-secondary); }
+        .chart-container { position:relative; height:130px; width:100%; }
+        .chart-container.large { height:180px; }
+        .remit-row { display:flex; justify-content:space-between; padding:5px 8px; background:var(--bg); border-radius:var(--radius-sm); margin-bottom:3px; align-items:center; flex-wrap:wrap; gap:3px; font-size:11px; }
+        .remit-row .savings { color:var(--success); font-weight:700; }
+        .budget-item { display:flex; align-items:center; gap:6px; padding:6px 8px; background:var(--bg); border-radius:var(--radius-sm); margin-bottom:3px; flex-wrap:wrap; font-size:12px; }
+        .budget-item .bar-track { flex:1; height:4px; background:var(--text-light); border-radius:50px; overflow:hidden; min-width:50px; }
+        .budget-item .bar-fill { height:100%; border-radius:50px; transition:var(--transition); }
+        .goal-item { text-align:center; padding:10px; background:var(--bg); border-radius:var(--radius-sm); }
+        .goal-item .circle { width:55px; height:55px; border-radius:50%; margin:0 auto 4px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; border:4px solid var(--primary); position:relative; }
+        .goal-item .circle svg { position:absolute; top:-4px; left:-4px; width:59px; height:59px; transform:rotate(-90deg); }
+        .chat-container { max-height:240px; overflow-y:auto; padding:8px; background:var(--bg); border-radius:var(--radius-sm); margin-bottom:6px; }
+        .chat-msg { padding:5px 10px; border-radius:12px; margin-bottom:3px; max-width:80%; font-size:12px; }
+        .chat-msg.user { background:var(--primary); color:white; margin-left:auto; }
+        .chat-msg.bot { background:var(--card-bg); color:var(--text-primary); }
+        .chat-input { display:flex; gap:4px; }
+        .chat-input input { flex:1; padding:5px 10px; border:1px solid var(--text-light); border-radius:var(--radius-sm); font-family:'Inter',sans-serif; background:var(--bg); color:var(--text-primary); font-size:12px; }
+        .chat-input button { padding:5px 14px; background:var(--primary); color:white; border:none; border-radius:var(--radius-sm); font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; font-size:12px; }
+        .flex-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+        .flex-row input, .flex-row select { flex:1; min-width:80px; padding:5px 8px; border:1px solid var(--text-light); border-radius:var(--radius-sm); font-family:'Inter',sans-serif; background:var(--bg); color:var(--text-primary); font-size:12px; }
+        .btn { padding:5px 14px; border:none; border-radius:var(--radius-sm); font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; transition:var(--transition); background:var(--primary); color:white; font-size:11px; }
+        .btn:hover { opacity:0.9; transform:scale(1.02); }
+        .btn.secondary { background:var(--bg); color:var(--text-primary); }
+        .btn.sm { padding:2px 8px; font-size:9px; }
+        .btn.danger { background:var(--danger); }
+        .btn.gold { background:var(--gold); color:#000; }
+        .btn.gradient { background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); color:white; }
+        .btn.success { background:var(--success); color:white; }
+        .rate-table { width:100%; border-collapse:collapse; font-size:11px; }
+        .rate-table th { background:var(--bg); padding:4px 6px; text-align:left; font-weight:700; font-size:10px; color:var(--text-secondary); position:sticky; top:0; z-index:2; }
+        .rate-table td { padding:4px 6px; border-bottom:1px solid var(--bg); }
+        .rate-table tr:hover td { background:var(--primary-light); }
+        .rate-table .best { color:var(--success); font-weight:700; }
+        .rate-table .best::after { content:' ★'; color:var(--gold); }
+        .scroll-x { overflow-x:auto; }
+        .bank-tag { display:inline-block; padding:1px 6px; border-radius:50px; font-size:8px; font-weight:700; background:var(--primary-light); color:var(--primary); }
+        .bank-tag.islamic { background:#E6F9F4; color:var(--success); }
+        .benefit-card { background:var(--bg); border-radius:var(--radius-sm); padding:8px; border-left:3px solid var(--gold); }
+        .benefit-card .card-name { font-weight:700; font-size:12px; display:flex; align-items:center; gap:4px; }
+        .benefit-card .card-name i { color:var(--gold); }
+        .benefit-card .benefit-detail { font-size:10px; color:var(--text-secondary); margin-top:2px; }
+        .benefit-card .tag { display:inline-block; padding:1px 6px; border-radius:50px; font-size:8px; font-weight:700; margin-right:2px; }
+        .benefit-card .tag.cashback { background:#E6F9F4; color:var(--success); }
+        .benefit-card .tag.points { background:#FFF8E0; color:#B8860B; }
+        .benefit-card .tag.travel { background:#F0EBFF; color:#7B4CE8; }
+        .setting-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--bg); align-items:center; flex-wrap:wrap; gap:4px; font-size:12px; }
+        .setting-row .desc { font-size:10px; color:var(--text-secondary); }
+        .toggle-switch { width:32px; height:18px; background:var(--text-light); border-radius:50px; cursor:pointer; position:relative; transition:var(--transition); border:none; flex-shrink:0; }
+        .toggle-switch.active { background:var(--primary); }
+        .toggle-switch::after { content:''; position:absolute; top:2px; left:2px; width:14px; height:14px; background:white; border-radius:50%; transition:var(--transition); }
+        .toggle-switch.active::after { left:16px; }
+        .alert { padding:6px 10px; border-radius:var(--radius-sm); margin-bottom:5px; display:flex; align-items:center; gap:6px; border-left:3px solid var(--secondary); background:var(--bg); font-size:11px; }
+        .alert.warning { border-left-color:var(--warning); }
+        .alert.danger { border-left-color:var(--danger); }
+        .alert .close { margin-left:auto; cursor:pointer; background:none; border:none; font-size:12px; color:var(--text-secondary); }
+        .referral-code { background:var(--bg); padding:10px; border-radius:var(--radius-sm); text-align:center; font-size:18px; font-weight:700; letter-spacing:2px; color:var(--primary); cursor:pointer; margin:6px 0; }
+        .currency-selector { display:flex; gap:2px; flex-wrap:wrap; }
+        .currency-selector button { padding:2px 6px; border:2px solid var(--text-light); border-radius:50px; background:transparent; cursor:pointer; font-weight:600; transition:var(--transition); font-family:'Inter',sans-serif; color:var(--text-primary); font-size:10px; }
+        .currency-selector button.active { border-color:var(--primary); background:var(--primary-light); color:var(--primary); }
+        .feature-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:6px; }
+        .feature-item { background:var(--bg); border-radius:var(--radius-sm); padding:8px; text-align:center; transition:var(--transition); cursor:pointer; }
+        .feature-item:hover { transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+        .feature-item i { font-size:20px; color:var(--primary); margin-bottom:3px; }
+        .feature-item .name { font-weight:600; font-size:10px; }
+        .feature-item .desc { font-size:8px; color:var(--text-secondary); }
+        .text-center { text-align:center; }
+        .pagination { display:flex; justify-content:center; gap:6px; margin-top:10px; flex-wrap:wrap; }
+        .pagination button { padding:4px 12px; border:none; border-radius:var(--radius-sm); background:var(--bg); font-weight:600; cursor:pointer; transition:var(--transition); font-family:'Inter',sans-serif; color:var(--text-primary); font-size:12px; }
+        .pagination button:hover { background:var(--primary); color:white; }
+        .pagination button.active { background:var(--primary); color:white; }
+        ::-webkit-scrollbar { width:4px; height:4px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:var(--primary); border-radius:50px; }
+        @media(max-width:768px){ .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; } .stats-grid { grid-template-columns:1fr 1fr; } .navbar { padding:8px 12px; } .logo { font-size:18px; } .tabs { gap:2px; } .tab-btn { padding:4px 8px; font-size:10px; } }
+        @media(max-width:480px){ .stats-grid { grid-template-columns:1fr; } .nav-actions .nav-btn { display:none; } }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo" onclick="switchTab('dashboard')">
+            <i class="fas fa-brain"></i> <span>FINTELL</span><span class="pro">PRO</span>
+        </a>
+        <div class="nav-actions">
+            <button class="nav-btn" onclick="exportData()"><i class="fas fa-download"></i></button>
+            <button class="nav-btn" onclick="switchTab('settings');document.getElementById('referralCode').scrollIntoView({behavior:'smooth'})"><i class="fas fa-gift"></i></button>
+            <div class="theme-selector">
+                <select id="themeSelect" onchange="changeTheme(this.value)">
+                    <option value="light">☀️ Light</option>
+                    <option value="dark">🌙 Dark</option>
+                    <option value="ocean">🌊 Ocean</option>
+                </select>
+            </div>
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">HS</div>
+                <div><div class="user-name" id="userName">Hammad</div></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('dashboard')"><i class="fas fa-home"></i> Home</button>
+        <button class="tab-btn" onclick="switchTab('unique')"><i class="fas fa-star" style="color:var(--gold);"></i> 50+ Unique</button>
+        <button class="tab-btn" onclick="switchTab('charts')"><i class="fas fa-chart-pie" style="color:var(--info);"></i> Charts</button>
+        <button class="tab-btn" onclick="switchTab('transactions')"><i class="fas fa-list"></i> TX</button>
+        <button class="tab-btn" onclick="switchTab('budget')"><i class="fas fa-wallet"></i> Budget</button>
+        <button class="tab-btn" onclick="switchTab('goals')"><i class="fas fa-bullseye"></i> Goals</button>
+        <button class="tab-btn" onclick="switchTab('invest')"><i class="fas fa-chart-line"></i> Invest</button>
+        <button class="tab-btn" onclick="switchTab('bills')"><i class="fas fa-receipt"></i> Bills</button>
+        <button class="tab-btn" onclick="switchTab('benefits')"><i class="fas fa-credit-card" style="color:var(--gold);"></i> Benefits</button>
+        <button class="tab-btn" onclick="switchTab('calculators')"><i class="fas fa-calculator"></i> Calc</button>
+        <button class="tab-btn" onclick="switchTab('remittance')"><i class="fas fa-globe-asia"></i> Remit</button>
+        <button class="tab-btn" onclick="switchTab('loans')"><i class="fas fa-hand-holding-usd"></i> Loans</button>
+        <button class="tab-btn" onclick="switchTab('mortgage')"><i class="fas fa-home"></i> Mortgage</button>
+        <button class="tab-btn" onclick="switchTab('fd')"><i class="fas fa-piggy-bank"></i> FD</button>
+        <button class="tab-btn" onclick="switchTab('banks')"><i class="fas fa-university"></i> Banks</button>
+        <button class="tab-btn" onclick="switchTab('insurance')"><i class="fas fa-shield-alt"></i> Insurance</button>
+        <button class="tab-btn" onclick="switchTab('credit')"><i class="fas fa-credit-card"></i> Credit</button>
+        <button class="tab-btn" onclick="switchTab('emergency')"><i class="fas fa-ambulance"></i> Emergency</button>
+        <button class="tab-btn" onclick="switchTab('chatbot')"><i class="fas fa-robot"></i> AI</button>
+        <button class="tab-btn" onclick="switchTab('settings')"><i class="fas fa-cog"></i> Settings</button>
+    </div>
+
+    <!-- ================================================================
+    TAB: DASHBOARD
+    ================================================================ -->
+    <div id="tab-dashboard" class="tab-content active">
+        <div class="stats-grid">
+            <div class="stat-card"><div class="label"><i class="fas fa-wallet"></i> Balance</div><div class="value" id="totalBalance">AED 184,250</div><span class="change positive"><i class="fas fa-arrow-up"></i> +3.2%</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-arrow-up" style="color:var(--success);"></i> Income</div><div class="value" id="monthIncome">AED 22,400</div><span class="change positive"><i class="fas fa-arrow-up"></i> +5.8%</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-arrow-down" style="color:var(--danger);"></i> Expenses</div><div class="value" id="monthExpense">AED 14,820</div><span class="change negative"><i class="fas fa-arrow-up"></i> +2.1%</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-piggy-bank" style="color:#7B4CE8;"></i> Savings</div><div class="value" id="savingsRate">33.8%</div><span class="change positive"><i class="fas fa-arrow-up"></i> +1.2%</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-credit-card" style="color:var(--accent);"></i> Credit</div><div class="value" id="creditScore">742</div><span class="change positive">Excellent</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-coins" style="color:#F7931A;"></i> Portfolio</div><div class="value" id="portfolioValue">AED 67,300</div><span class="change positive"><i class="fas fa-arrow-up"></i> +8.1%</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-shield-alt" style="color:var(--info);"></i> Emergency</div><div class="value" id="emergencyFund">AED 12,500</div><span class="change positive">67%</span></div>
+            <div class="stat-card"><div class="label"><i class="fas fa-hand-holding-usd" style="color:var(--warning);"></i> Debt</div><div class="value" id="totalDebt">AED 17,700</div><span class="change negative">-5.2%</span></div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-clock" style="color:var(--primary);"></i> Recent TX</h3><button class="btn secondary sm" onclick="switchTab('transactions')">All</button></div>
+                <div class="tx-list" id="dashTxList"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-bell" style="color:var(--accent);"></i> Alerts</h3></div>
+                <div id="alertsContainer"></div>
+                <div class="card-header" style="margin-top:6px;"><h3><i class="fas fa-robot" style="color:var(--secondary);"></i> AI Insight</h3></div>
+                <p style="font-size:12px;color:var(--text-secondary);" id="aiInsight">Loading...</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-university" style="color:var(--primary);"></i> Accounts</h3><button class="btn secondary sm" onclick="alert('🔗 Connect via Open Banking')">+ Connect</button></div>
+            <div class="grid-3" id="accountsContainer"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: UNIQUE FEATURES
+    ================================================================ -->
+    <div id="tab-unique" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-star" style="color:var(--gold);"></i> 50+ Unique Features</h3><span class="badge unique">Exclusive</span></div>
+            <div id="uniqueContainer"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: CHARTS
+    ================================================================ -->
+    <div id="tab-charts" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-chart-pie" style="color:var(--info);"></i> Spending Breakdown</h3></div>
+            <div class="grid-2">
+                <div class="chart-container"><canvas id="pieChart"></canvas></div>
+                <div class="chart-container"><canvas id="barChart"></canvas></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-chart-line" style="color:var(--primary);"></i> Monthly Trends</h3></div>
+            <div class="chart-container large"><canvas id="lineChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: TRANSACTIONS
+    ================================================================ -->
+    <div id="tab-transactions" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-search" style="color:var(--primary);"></i> Search</h3></div>
+            <div class="flex-row">
+                <input type="text" id="txSearch" placeholder="Search..." oninput="renderTxPage(1)">
+                <select id="txFilter" onchange="renderTxPage(1)">
+                    <option value="all">All</option><option value="income">Income</option><option value="expense">Expenses</option>
+                </select>
+                <select id="txCurrency" onchange="renderTxPage(1)">
+                    <option value="AED">AED</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="INR">INR</option>
+                </select>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-list" style="color:var(--primary);"></i> History</h3><span class="badge" id="txCount">0</span></div>
+            <div class="tx-list" id="fullTxList"></div>
+            <div class="pagination" id="txPagination"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: BUDGET
+    ================================================================ -->
+    <div id="tab-budget" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-plus-circle" style="color:var(--primary);"></i> Add Budget</h3></div>
+            <div class="flex-row">
+                <input type="text" id="budgetName" placeholder="Category">
+                <input type="number" id="budgetLimit" placeholder="Limit (AED)">
+                <button class="btn" onclick="addBudget()">Add</button>
+            </div>
+        </div>
+        <div class="card"><div class="card-header"><h3><i class="fas fa-chart-pie" style="color:var(--primary);"></i> Tracking</h3></div><div id="budgetContainer"></div></div>
+    </div>
+
+    <!-- ================================================================
+    TAB: GOALS
+    ================================================================ -->
+    <div id="tab-goals" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-plus-circle" style="color:var(--primary);"></i> New Goal</h3></div>
+            <div class="flex-row">
+                <input type="text" id="goalName" placeholder="Goal">
+                <input type="number" id="goalTarget" placeholder="Target">
+                <input type="number" id="goalSaved" placeholder="Saved">
+                <button class="btn" onclick="addGoal()">Add</button>
+            </div>
+        </div>
+        <div class="card"><div class="card-header"><h3><i class="fas fa-bullseye" style="color:var(--primary);"></i> Goals</h3></div><div class="grid-3" id="goalsContainer"></div></div>
+    </div>
+
+    <!-- ================================================================
+    TAB: INVEST
+    ================================================================ -->
+    <div id="tab-invest" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-chart-line" style="color:var(--primary);"></i> Portfolio</h3><span class="badge" id="investTotal">AED 67,300</span></div>
+            <div id="investContainer"></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-plus-circle" style="color:var(--primary);"></i> Add</h3></div>
+            <div class="flex-row">
+                <input type="text" id="investName" placeholder="Name">
+                <input type="number" id="investAmount" placeholder="Value">
+                <input type="number" id="investChange" placeholder="Change %">
+                <button class="btn" onclick="addInvestment()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: BILLS
+    ================================================================ -->
+    <div id="tab-bills" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-plus-circle" style="color:var(--primary);"></i> Add Bill</h3></div>
+            <div class="flex-row">
+                <input type="text" id="billName" placeholder="Bill">
+                <input type="number" id="billAmount" placeholder="Amount">
+                <input type="date" id="billDate">
+                <button class="btn" onclick="addBill()">Add</button>
+            </div>
+        </div>
+        <div class="card"><div class="card-header"><h3><i class="fas fa-receipt" style="color:var(--primary);"></i> Upcoming</h3></div><div id="billsContainer"></div></div>
+    </div>
+
+    <!-- ================================================================
+    TAB: BENEFITS
+    ================================================================ -->
+    <div id="tab-benefits" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-credit-card" style="color:var(--gold);"></i> Best Cards for Bills</h3><span class="badge gold">Max Rewards</span></div>
+            <p style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;">💡 Pay bills with the right card and earn cashback/points!</p>
+            <div id="benefitsContainer"></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-calculator" style="color:var(--primary);"></i> Benefit Calculator</h3></div>
+            <div class="flex-row">
+                <input type="number" id="benefitAmount" placeholder="Monthly Bill (AED)" value="1000">
+                <select id="benefitCategory">
+                    <option value="utilities">Utilities</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="fuel">Fuel</option>
+                    <option value="dining">Dining</option>
+                    <option value="travel">Travel</option>
+                    <option value="online">Online</option>
+                    <option value="all">All</option>
+                </select>
+                <button class="btn gold" onclick="calculateBenefit()"><i class="fas fa-calculator"></i> Calc</button>
+            </div>
+            <div id="benefitResults" style="margin-top:6px;"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: CALCULATORS
+    ================================================================ -->
+    <div id="tab-calculators" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-calculator" style="color:var(--primary);"></i> 7 Calculators</h3></div>
+            <div class="calc-grid">
+                <div class="card" style="margin:0;"><div class="card-header"><h4>🏦 EMI</h4></div>
+                    <div class="calc-input"><label>Loan</label><input type="number" id="emiAmount" value="100000" oninput="calcEMI()"></div>
+                    <div class="calc-input"><label>Rate %</label><input type="number" id="emiRate" value="5" step="0.1" oninput="calcEMI()"></div>
+                    <div class="calc-input"><label>Months</label><input type="number" id="emiTenure" value="60" oninput="calcEMI()"></div>
+                    <div class="calc-result" id="emiResult"><div class="big">AED 1,887</div><div class="small">Monthly EMI</div></div>
+                </div>
+                <div class="card" style="margin:0;"><div class="card-header"><h4>🏠 Mortgage</h4></div>
+                    <div class="calc-input"><label>Property</label><input type="number" id="mortgageValue" value="1000000" oninput="calcMortgage()"></div>
+                    <div class="calc-input"><label>Down %</label><input type="number" id="mortgageDown" value="20" oninput="calcMortgage()"></div>
+                    <div class="calc-input"><label>Rate %</label><input type="number" id="mortgageRate" value="4.5" step="0.1" oninput="calcMortgage()"></div>
+                    <div class="calc-input"><label>Years</label><input type="number" id="mortgageTenure" value="25" oninput="calcMortgage()"></div>
+                    <div class="calc-result" id="mortgageResult"><div class="big">AED 4,450</div><div class="small">Monthly</div></div>
+                </div>
+                <div class="card" style="margin:0;"><div class="card-header"><h4>📈 FD</h4></div>
+                    <div class="calc-input"><label>Deposit</label><input type="number" id="fdAmount" value="50000" oninput="calcFD()"></div>
+                    <div class="calc-input"><label>Rate %</label><input type="number" id="fdRate" value="4.25" step="0.1" oninput="calcFD()"></div>
+                    <div class="calc-input"><label>Months</label><input type="number" id="fdTenure" value="12" oninput="calcFD()"></div>
+                    <div class="calc-result" id="fdResult"><div class="big">AED 52,125</div><div class="small">Maturity</div></div>
+                </div>
+                <div class="card" style="margin:0;"><div class="card-header"><h4>🎯 Savings</h4></div>
+                    <div class="calc-input"><label>Target</label><input type="number" id="savingsTarget" value="50000" oninput="calcSavings()"></div>
+                    <div class="calc-input"><label>Monthly</label><input type="number" id="savingsMonthly" value="2000" oninput="calcSavings()"></div>
+                    <div class="calc-input"><label>Current</label><input type="number" id="savingsCurrent" value="5000" oninput="calcSavings()"></div>
+                    <div class="calc-result" id="savingsResult"><div class="big">23 months</div><div class="small">Time to reach</div></div>
+                </div>
+                <div class="card" style="margin:0;"><div class="card-header"><h4>💳 CC Payoff</h4></div>
+                    <div class="calc-input"><label>Balance</label><input type="number" id="ccBalance" value="10000" oninput="calcCC()"></div>
+                    <div class="calc-input"><label>Rate %</label><input type="number" id="ccRate" value="24" step="0.1" oninput="calcCC()"></div>
+                    <div class="calc-input"><label>Payment</label><input type="number" id="ccPayment" value="500" oninput="calcCC()"></div>
+                    <div class="calc-result" id="ccResult"><div class="big">24 months</div><div class="small">To pay off</div></div>
+                </div>
+                <div class="card" style="margin:0;"><div class="card-header"><h4>📊 Investment</h4></div>
+                    <div class="calc-input"><label>Initial</label><input type="number" id="invInitial" value="10000" oninput="calcInvestment()"></div>
+                    <div class="calc-input"><label>Monthly</label><input type="number" id="invMonthly" value="500" oninput="calcInvestment()"></div>
+                    <div class="calc-input"><label>Rate %</label><input type="number" id="invRate" value="8" step="0.1" oninput="calcInvestment()"></div>
+                    <div class="calc-input"><label>Years</label><input type="number" id="invYears" value="10" oninput="calcInvestment()"></div>
+                    <div class="calc-result" id="invResult"><div class="big">AED 113,459</div><div class="small">Future Value</div></div>
+                </div>
+                <div class="card" style="margin:0;"><div class="card-header"><h4>⏱️ Hourly</h4></div>
+                    <div class="calc-input"><label>Salary</label><input type="number" id="salaryAnnual" value="240000" oninput="calcSalary()"></div>
+                    <div class="calc-input"><label>Hours/Week</label><input type="number" id="salaryHours" value="40" oninput="calcSalary()"></div>
+                    <div class="calc-input"><label>Weeks</label><input type="number" id="salaryWeeks" value="52" oninput="calcSalary()"></div>
+                    <div class="calc-result" id="salaryResult"><div class="big">AED 115</div><div class="small">Hourly Rate</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: REMITTANCE
+    ================================================================ -->
+    <div id="tab-remittance" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-globe-asia" style="color:var(--primary);"></i> Remittance Comparison</h3><span class="badge green">Save 70%</span></div>
+            <p style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">Compare fees to send money home</p>
+            <div class="flex-row">
+                <select id="remitCountry" onchange="renderRemittance()">
+                    <option value="india">🇮🇳 India</option>
+                    <option value="pakistan">🇵🇰 Pakistan</option>
+                    <option value="philippines">🇵🇭 Philippines</option>
+                    <option value="bangladesh">🇧🇩 Bangladesh</option>
+                    <option value="nepal">🇳🇵 Nepal</option>
+                    <option value="srilanka">🇱🇰 Sri Lanka</option>
+                    <option value="egypt">🇪🇬 Egypt</option>
+                    <option value="nigeria">🇳🇬 Nigeria</option>
+                </select>
+                <input type="number" id="remitAmount" value="1000" oninput="renderRemittance()" style="flex:1;">
+                <button class="btn gradient" onclick="renderRemittance()"><i class="fas fa-calculator"></i> Compare</button>
+            </div>
+            <div id="remittanceResults" style="margin-top:6px;"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: LOANS
+    ================================================================ -->
+    <div id="tab-loans" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-hand-holding-usd" style="color:var(--primary);"></i> Best Loan Rates</h3><span class="badge">2026</span></div>
+            <div class="scroll-x"><table class="rate-table"><thead><tr><th>Bank</th><th>Rate</th><th>Type</th><th>Max Loan</th><th>Min Salary</th><th>Fee</th></tr></thead><tbody id="loanBody"></tbody></table></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: MORTGAGE
+    ================================================================ -->
+    <div id="tab-mortgage" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-home" style="color:var(--primary);"></i> Best Mortgage</h3><span class="badge">EIBOR + Margin</span></div>
+            <div class="scroll-x"><table class="rate-table"><thead><tr><th>Bank</th><th>Product</th><th>Rate</th><th>Tenure</th><th>Max Loan</th></tr></thead><tbody id="mortgageBody"></tbody></table></div>
+        </div>
+        <div class="card"><div class="card-header"><h3><i class="fas fa-chart-bar" style="color:var(--primary);"></i> EIBOR Rates</h3></div><div class="grid-3" id="eiborContainer"></div></div>
+    </div>
+
+    <!-- ================================================================
+    TAB: FD
+    ================================================================ -->
+    <div id="tab-fd" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-piggy-bank" style="color:var(--primary);"></i> Best FD Rates</h3><span class="badge">2026</span></div>
+            <div class="scroll-x"><table class="rate-table"><thead><tr><th>Bank</th><th>Product</th><th>Rate</th><th>Min Deposit</th><th>Tenor</th></tr></thead><tbody id="fdBody"></tbody></table></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: BANKS
+    ================================================================ -->
+    <div id="tab-banks" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-university" style="color:var(--primary);"></i> UAE Banks</h3><span class="badge" id="bankCount">0</span></div>
+            <div class="grid-3" id="banksContainer"></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-globe" style="color:var(--primary);"></i> Foreign Banks</h3></div>
+            <div id="foreignBanksContainer" style="display:flex;gap:3px;flex-wrap:wrap;"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: INSURANCE
+    ================================================================ -->
+    <div id="tab-insurance" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-shield-alt" style="color:var(--primary);"></i> Insurance Comparison</h3><span class="badge gold">Best Deals</span></div>
+            <div id="insuranceContainer"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: CREDIT
+    ================================================================ -->
+    <div id="tab-credit" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-credit-card" style="color:var(--primary);"></i> Credit Score</h3><span class="badge" id="creditScoreBadge">742</span></div>
+            <div id="creditContainer"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: EMERGENCY
+    ================================================================ -->
+    <div id="tab-emergency" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-ambulance" style="color:var(--danger);"></i> Emergency Fund</h3><span class="badge red">Be Prepared</span></div>
+            <div id="emergencyContainer"></div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: CHATBOT
+    ================================================================ -->
+    <div id="tab-chatbot" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-robot" style="color:var(--primary);"></i> AI Assistant</h3><span class="badge gold">Free 24/7</span></div>
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-msg bot">👋 Hi! Ask me about loans, remittance, cards, savings, or any UAE financial problem!</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask anything..." onkeypress="if(event.key==='Enter')sendChat()">
+                <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TAB: SETTINGS
+    ================================================================ -->
+    <div id="tab-settings" class="tab-content">
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-user" style="color:var(--primary);"></i> Profile</h3></div>
+            <div class="setting-row"><div><strong>Name</strong><div class="desc">Hammad Sayed</div></div><button class="btn secondary sm" onclick="alert('Edit')">Edit</button></div>
+            <div class="setting-row"><div><strong>Email</strong><div class="desc">hammad@fintell.me</div></div><button class="btn secondary sm" onclick="alert('Change')">Change</button></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-palette" style="color:var(--primary);"></i> Preferences</h3></div>
+            <div class="setting-row"><div><strong>Theme</strong><div class="desc">Choose your style</div></div>
+                <select onchange="changeTheme(this.value)" style="padding:4px 10px;border:1px solid var(--text-light);border-radius:50px;background:var(--bg);font-family:'Inter',sans-serif;font-weight:600;font-size:11px;color:var(--text-primary);">
+                    <option value="light">☀️ Light</option>
+                    <option value="dark">🌙 Dark</option>
+                    <option value="ocean">🌊 Ocean</option>
+                </select>
+            </div>
+            <div class="setting-row"><div><strong>Currency</strong><div class="desc">Display format</div></div><div class="currency-selector" id="currencySelector"><button class="active" onclick="setCurrency('AED')">AED</button><button onclick="setCurrency('USD')">USD</button><button onclick="setCurrency('GBP')">GBP</button><button onclick="setCurrency('INR')">INR</button></div></div>
+            <div class="setting-row"><div><strong>Notifications</strong><div class="desc">Bill reminders</div></div><button class="toggle-switch active" onclick="toggleNotifications()" id="notifToggle"></button></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-shield-alt" style="color:var(--primary);"></i> Security</h3></div>
+            <div class="setting-row"><div><strong>Change Password</strong></div><button class="btn secondary sm" onclick="alert('Password')">Update</button></div>
+            <div class="setting-row"><div><strong>2FA</strong><div class="desc">Extra security</div></div><button class="toggle-switch" onclick="alert('2FA')"></button></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-gift" style="color:var(--primary);"></i> Referral</h3></div>
+            <div class="referral-code" id="referralCode" onclick="copyReferral()">FINTELL-PRO-2024</div>
+            <div class="text-center"><button class="btn" onclick="copyReferral()"><i class="fas fa-copy"></i> Copy</button></div>
+        </div>
+    </div>
+
+    <div style="text-align:center;margin-top:14px;font-size:9px;color:var(--text-light);padding:8px;">
+        <i class="fas fa-brain"></i> FINTELL PRO ULTIMATE • 50+ Features • Made with ❤️ in the UAE
+    </div>
+</div>
+
+<script>
+// ================================================================
+// ALL DATA
+// ================================================================
+
+const UNIQUE_FEATURES = [
+    { icon:'fa-hand-holding-usd', color:'#7B4CE8', title:'Salary Negotiation Co-Pilot', desc:'AI helps you negotiate a better salary. Real-time market benchmarking.', saving:'💰 Add AED 10,000+ to your salary' },
+    { icon:'fa-gavel', color:'#E53E3E', title:'Fine Fighter (Salik/Parking)', desc:'Automatic fine detection. AI checks validity. Auto-generate dispute letters.', saving:'💰 Save AED 800+/year on unfair fines' },
+    { icon:'fa-file-signature', color:'#3182CE', title:'Contract Scanner', desc:'Upload any contract. AI reads and highlights hidden fees, unfair clauses.', saving:'💰 Save AED 5,000+ from traps' },
+    { icon:'fa-shield-alt', color:'#7B4CE8', title:'Digital Will & Asset Protector', desc:'Simple will creator (Sharia-compliant). Asset tracker. Beneficiary management.', saving:'💰 Protect AED 1M+ in assets' },
+    { icon:'fa-map-marked-alt', color:'#38A169', title:'Neighborhood Price Comparator', desc:'Compare rent, groceries, services in your area.', saving:'💰 Save AED 2,000+/year' },
+    { icon:'fa-balance-scale', color:'#ED8936', title:'Employment Rights Checker', desc:'Know your labor rights. Auto-generate MOHRE complaints.', saving:'💰 Protect 8.7M+ workers' },
+    { icon:'fa-robot', color:'#3182CE', title:'Recommendation Engine', desc:'AI asks 5 questions. Compares ALL financial products.', saving:'💰 Save AED 5,000+/year' },
+    { icon:'fa-shark', color:'#E53E3E', title:'Loan Shark Tracker', desc:'Check if lender is registered with Central Bank.', saving:'💰 Save AED 15,000+ in interest' },
+    { icon:'fa-users', color:'#38A169', title:'Community Savings Pool', desc:'Create savings circles with friends/family. Blockchain-secured.', saving:'💰 Build community trust & savings' },
+    { icon:'fa-bomb', color:'#ED8936', title:'Debt Destroyer', desc:'Aggregates all your debts. Shows fastest way to pay off.', saving:'💰 Pay off debt 2x faster' },
+    { icon:'fa-phone-alt', color:'#E53E3E', title:'Emergency Contact Chain', desc:'One-tap emergency button. Auto-shares location.', saving:'🆘 Life-saving feature' },
+    { icon:'fa-home', color:'#3182CE', title:'Rent Price Negotiator', desc:'RERA rental index checker. Auto-generates negotiation emails.', saving:'💰 Save AED 2,000+/year' },
+    { icon:'fa-clipboard-list', color:'#7B4CE8', title:'Move-In/Move-Out Checklist', desc:'100+ item AI-generated checklist. Photo evidence capture.', saving:'💰 Save AED 4,000+ per move' },
+    { icon:'fa-shopping-cart', color:'#ED8936', title:'Grocery Savings Hacker', desc:'Track price changes on 5,000+ items. Alert when items go on sale.', saving:'💰 Save AED 1,200+/year' },
+    { icon:'fa-calendar-alt', color:'#7B4CE8', title:'Fasting/Feasting Budget', desc:'AI detects spending patterns. Suggests "feast" and "fasting" days.', saving:'💰 Make budgeting fun & effective' },
+    { icon:'fa-tree', color:'#38A169', title:'Generational Wealth Builder', desc:'Education savings planner. Down payment planning.', saving:'💰 Build wealth for future generations' },
+    { icon:'fa-chart-line', color:'#E53E3E', title:'Inflation Protector', desc:'Real-time UAE inflation tracker. Suggests investments.', saving:'💰 Beat inflation, grow your wealth' },
+    { icon:'fa-venus-mars', color:'#7B4CE8', title:'Gender Pay Gap Tracker', desc:'Anonymous salary sharing. Identify pay gaps.', saving:'💰 Fight for equal pay' },
+    { icon:'fa-heart', color:'#E53E3E', title:'AI Financial Therapist', desc:'AI identifies your money triggers. Daily money mindset check-ins.', saving:'🧠 Change behavior, not just numbers' },
+    { icon:'fa-money-bill-wave', color:'#38A169', title:'Wage Protection Shield', desc:'Blockchain salary tracking. Auto-alert HR when salary is late.', saving:'💰 Save AED 2,000+/year' }
+];
+
+const BANK_DATA = {
+    local: [
+        { name:'First Abu Dhabi Bank (FAB)', type:'Conventional', islamic:true },
+        { name:'Emirates NBD', type:'Conventional', islamic:true },
+        { name:'Abu Dhabi Commercial Bank (ADCB)', type:'Conventional', islamic:true },
+        { name:'Mashreq Bank', type:'Conventional', islamic:true },
+        { name:'Abu Dhabi Islamic Bank (ADIB)', type:'Islamic' },
+        { name:'Dubai Islamic Bank (DIB)', type:'Islamic' },
+        { name:'Emirates Islamic Bank', type:'Islamic' },
+        { name:'RAKBANK', type:'Conventional', islamic:true },
+        { name:'Commercial Bank of Dubai (CBD)', type:'Conventional' },
+        { name:'National Bank of Fujairah (NBF)', type:'Conventional' },
+        { name:'Bank of Sharjah', type:'Conventional' },
+        { name:'Sharjah Islamic Bank', type:'Islamic' },
+        { name:'Al Hilal Bank', type:'Islamic' },
+        { name:'Ajman Bank', type:'Islamic' }
+    ],
+    foreign: ['HSBC','Standard Chartered','Citibank','Deutsche Bank','BNP Paribas','Bank of Baroda','Bank of India','Doha Bank','Samba']
+};
+
+const LOAN_DATA = [
+    { bank:'Emirates Islamic', rate:2.49, type:'Flat', maxLoan:'AED 3,000,000', minSalary:'AED 7,500', fee:'1.05%' },
+    { bank:'RAKBANK', rate:4.39, type:'Reducing', maxLoan:'20x Salary', minSalary:'AED 5,000', fee:'Varies' },
+    { bank:'ADIB', rate:4.59, type:'Reducing', maxLoan:'AED 3,000,000', minSalary:'AED 5,000', fee:'1%' },
+    { bank:'FAB', rate:4.70, type:'Fixed', maxLoan:'AED 2,000,000', minSalary:'AED 7,000', fee:'1.05%' },
+    { bank:'Emirates NBD', rate:4.99, type:'Fixed', maxLoan:'AED 3,000,000', minSalary:'AED 5,000', fee:'1.05%' },
+    { bank:'ADCB', rate:5.24, type:'Reducing', maxLoan:'AED 1,500,000', minSalary:'AED 5,000', fee:'Varies' },
+    { bank:'CBD', rate:5.50, type:'Reducing', maxLoan:'AED 750,000', minSalary:'AED 8,000', fee:'1%' },
+    { bank:'Mashreq', rate:5.99, type:'Reducing', maxLoan:'AED 150,000', minSalary:'AED 5,000', fee:'1.05%' },
+    { bank:'HSBC', rate:7.00, type:'Reducing', maxLoan:'Varies', minSalary:'AED 7,500', fee:'1.05%' }
+];
+
+const MORTGAGE_DATA = [
+    { bank:'Standard Chartered', product:'Saadiq Home Finance', rate:'EIBOR + Margin', tenure:'25 years', maxLoan:'AED 18M' },
+    { bank:'Standard Chartered', product:'SaadiqOne', rate:'EIBOR + Margin (daily)', tenure:'Shorter', maxLoan:'AED 18M' },
+    { bank:'ADIB', product:'Home Finance', rate:'Competitive', tenure:'25 years', maxLoan:'AED 15M' },
+    { bank:'Emirates NBD', product:'Home Loan', rate:'EIBOR + 1.5%', tenure:'25 years', maxLoan:'AED 12M' },
+    { bank:'FAB', product:'Home Loan', rate:'EIBOR + 1.75%', tenure:'25 years', maxLoan:'AED 10M' }
+];
+
+const EIBOR_DATA = [
+    { tenor:'3 Months', rate:'3.75%' },
+    { tenor:'6 Months', rate:'3.75%' },
+    { tenor:'12 Months', rate:'4.07%' },
+    { tenor:'24 Months', rate:'4.44%' },
+    { tenor:'36 Months', rate:'4.55%' },
+    { tenor:'60 Months', rate:'4.57%' }
+];
+
+const FD_DATA = [
+    { bank:'HSBC', product:'Premier USD', rate:'4.25%', minDeposit:'USD 200,000+', tenor:'12 months' },
+    { bank:'HSBC', product:'Premier USD', rate:'3.80%', minDeposit:'USD 50,000+', tenor:'6-12 months' },
+    { bank:'FAB', product:'iSave', rate:'4.00%', minDeposit:'New funds', tenor:'Flexible' },
+    { bank:'ADCB', product:'Fixed Deposit', rate:'4.00%', minDeposit:'Varies', tenor:'Flexible' },
+    { bank:'Mashreq', product:'NEO PLUS', rate:'6.25%', minDeposit:'Eligible balance', tenor:'Ongoing' },
+    { bank:'DIB', product:'Fixed Deposit', rate:'4.20%', minDeposit:'Varies', tenor:'6 months' },
+    { bank:'Emirates NBD', product:'Fixed Deposit', rate:'3.50%', minDeposit:'Varies', tenor:'6 months' }
+];
+
+const BILL_BENEFITS = {
+    utilities: { title:'Utilities (DEWA, Etisalat, DU)', bestCards:[
+        { card:'Emirates NBD Duo', bank:'Emirates NBD', benefit:'5% Cashback', detail:'Up to AED 500/month', tag:'cashback' },
+        { card:'ADCB TouchPoints', bank:'ADCB', benefit:'2x Points', detail:'Double TouchPoints', tag:'points' },
+        { card:'FAB Cashback', bank:'FAB', benefit:'4% Cashback', detail:'On DEWA & telecom', tag:'cashback' }
+    ]},
+    groceries: { title:'Groceries', bestCards:[
+        { card:'Emirates NBD Duo', bank:'Emirates NBD', benefit:'5% Cashback', detail:'Up to AED 1,000/month', tag:'cashback' },
+        { card:'ADCB TouchPoints', bank:'ADCB', benefit:'4x Points', detail:'On supermarket spend', tag:'points' },
+        { card:'Mashreq Cashback', bank:'Mashreq', benefit:'5% Cashback', detail:'On grocery purchases', tag:'cashback' }
+    ]},
+    fuel: { title:'Fuel (ENOC, ADNOC)', bestCards:[
+        { card:'ADNOC Smiles', bank:'ADNOC', benefit:'10% Cashback', detail:'At ADNOC stations', tag:'cashback' },
+        { card:'Emirates NBD Duo', bank:'Emirates NBD', benefit:'3% Cashback', detail:'On fuel purchases', tag:'cashback' },
+        { card:'RAKBANK Fuel', bank:'RAKBANK', benefit:'5% Cashback', detail:'At any station', tag:'cashback' }
+    ]},
+    dining: { title:'Dining', bestCards:[
+        { card:'Emirates NBD Duo', bank:'Emirates NBD', benefit:'5% Cashback', detail:'Up to AED 500/month', tag:'cashback' },
+        { card:'HSBC Cashback', bank:'HSBC', benefit:'4% Cashback', detail:'On restaurant spend', tag:'cashback' },
+        { card:'Mashreq Cashback', bank:'Mashreq', benefit:'4% Cashback', detail:'On dining worldwide', tag:'cashback' }
+    ]},
+    travel: { title:'Travel', bestCards:[
+        { card:'Emirates Skywards Premium', bank:'Emirates NBD', benefit:'4 Miles/USD', detail:'On travel spend', tag:'travel' },
+        { card:'HSBC Premier', bank:'HSBC', benefit:'3x Points', detail:'On flights & hotels', tag:'points' },
+        { card:'ADCB Traveller', bank:'ADCB', benefit:'2x Points', detail:'On travel & dining abroad', tag:'points' }
+    ]},
+    online: { title:'Online Shopping', bestCards:[
+        { card:'Emirates NBD Duo', bank:'Emirates NBD', benefit:'5% Cashback', detail:'On online purchases', tag:'cashback' },
+        { card:'Mashreq Cashback', bank:'Mashreq', benefit:'5% Cashback', detail:'On e-commerce', tag:'cashback' },
+        { card:'FAB Cashback', bank:'FAB', benefit:'4% Cashback', detail:'On all online purchases', tag:'cashback' }
+    ]},
+    all: { title:'All Categories (Best Overall)', bestCards:[
+        { card:'Emirates NBD Duo', bank:'Emirates NBD', benefit:'5% Cashback', detail:'Select categories, up to AED 2,000/month', tag:'cashback' },
+        { card:'ADCB TouchPoints', bank:'ADCB', benefit:'2x Points', detail:'All spends, redeem for travel', tag:'points' },
+        { card:'HSBC Cashback', bank:'HSBC', benefit:'3% Cashback', detail:'All categories, AED 1,000/month', tag:'cashback' }
+    ]}
+};
+
+const INSURANCE_DATA = [
+    { name:'Oman Insurance', type:'Health', rating:4.5, price:'AED 850/year' },
+    { name:'AXA Gulf', type:'Health', rating:4.3, price:'AED 920/year' },
+    { name:'Allianz', type:'Life', rating:4.6, price:'AED 1,200/year' },
+    { name:'Zurich', type:'Life', rating:4.4, price:'AED 1,100/year' },
+    { name:'Sukoon', type:'Health', rating:4.2, price:'AED 780/year' },
+    { name:'ADNIC', type:'Car', rating:4.5, price:'AED 1,500/year' }
+];
+
+const REMITTANCE_PROVIDERS = {
+    india: { name:'India', currency:'INR', rate:22.5, fees:[
+        { name:'Western Union', fee:4.5, rate:22.3 },
+        { name:'Remitly', fee:2.9, rate:22.4 },
+        { name:'Wise', fee:1.8, rate:22.5 },
+        { name:'Bank Transfer', fee:8.5, rate:22.0 }
+    ]},
+    pakistan: { name:'Pakistan', currency:'PKR', rate:75.0, fees:[
+        { name:'Western Union', fee:5.0, rate:74.5 },
+        { name:'Remitly', fee:3.5, rate:74.8 },
+        { name:'Wise', fee:2.0, rate:75.0 }
+    ]},
+    philippines: { name:'Philippines', currency:'PHP', rate:15.5, fees:[
+        { name:'Western Union', fee:4.0, rate:15.3 },
+        { name:'Remitly', fee:2.5, rate:15.4 },
+        { name:'Wise', fee:1.5, rate:15.5 }
+    ]},
+    bangladesh: { name:'Bangladesh', currency:'BDT', rate:28.0, fees:[
+        { name:'Western Union', fee:4.5, rate:27.5 },
+        { name:'Remitly', fee:3.0, rate:27.8 },
+        { name:'Wise', fee:2.0, rate:28.0 }
+    ]},
+    nepal: { name:'Nepal', currency:'NPR', rate:35.0, fees:[
+        { name:'Western Union', fee:5.0, rate:34.5 },
+        { name:'Remitly', fee:3.5, rate:34.8 },
+        { name:'Wise', fee:2.2, rate:35.0 }
+    ]},
+    srilanka: { name:'Sri Lanka', currency:'LKR', rate:80.0, fees:[
+        { name:'Western Union', fee:5.0, rate:79.0 },
+        { name:'Remitly', fee:3.5, rate:79.5 },
+        { name:'Wise', fee:2.0, rate:80.0 }
+    ]},
+    egypt: { name:'Egypt', currency:'EGP', rate:50.0, fees:[
+        { name:'Western Union', fee:4.5, rate:49.5 },
+        { name:'Remitly', fee:3.0, rate:49.8 },
+        { name:'Wise', fee:1.8, rate:50.0 }
+    ]},
+    nigeria: { name:'Nigeria', currency:'NGN', rate:850.0, fees:[
+        { name:'Western Union', fee:5.0, rate:845.0 },
+        { name:'Remitly', fee:3.5, rate:848.0 },
+        { name:'Wise', fee:2.0, rate:850.0 }
+    ]}
+};
+
+// ================================================================
+// APP STATE
+// ================================================================
+
+const App = {
+    theme:'light',
+    currency:'AED',
+    notifications:true,
+    txPage:1,
+    txPerPage:5,
+    transactions:[],
+    budgets:[],
+    goals:[],
+    investments:[],
+    bills:[],
+    referralCode:'FINTELL-PRO-2024',
+    user:{ name:'Hammad Sayed', initials:'HS' },
+    creditScore:742,
+    totalBalance:184250,
+    monthIncome:22400,
+    monthExpense:14820,
+    savingsRate:33.8,
+    portfolioValue:67300,
+    emergencyFund:12500,
+    totalDebt:17700,
+    accounts:[
+        { bank:'Emirates NBD', number:'**** 8921', type:'Current', balance:72400 },
+        { bank:'ADCB', number:'**** 4453', type:'Savings', balance:94150 },
+        { bank:'FAB Credit Card', number:'**** 2309', type:'Credit', balance:-17700 }
+    ],
+    recurring:[
+        { name:'Rent', amount:8500, date:'1st' },
+        { name:'Internet', amount:450, date:'15th' },
+        { name:'Gym', amount:299, date:'25th' }
+    ],
+    investmentsData:[
+        { name:'Apple', value:12500, change:2.4 },
+        { name:'Tesla', value:18300, change:-1.2 },
+        { name:'Bitcoin', value:21500, change:5.8 },
+        { name:'Ethereum', value:8600, change:3.1 }
+    ]
+};
+
+// ================================================================
+// GENERATE TRANSACTIONS
+// ================================================================
+
+function generateTransactions() {
+    const txns = [];
+    const cats = ['Groceries','Dining','Fuel','Shopping','Entertainment','Healthcare','Travel','Utilities','Rent','Salary','Freelance','Investment'];
+    const vendors = ['Carrefour','Lulu','Ravi','ENOC','ADNOC','Amazon','Noon','Etisalat','DU','Emirates','Talabat','Careem'];
+    for (let i=0; i<120; i++) {
+        const isIncome = Math.random() < 0.25;
+        const amount = isIncome ? Math.round((Math.random()*8000+1000)*100)/100 : -Math.round((Math.random()*800+20)*100)/100;
+        const d = new Date();
+        d.setDate(d.getDate() - Math.floor(Math.random()*60));
+        txns.push({
+            id:i+1,
+            title:`${vendors[i%vendors.length]} - ${cats[i%cats.length]}`,
+            amount:amount,
+            date:d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),
+            time:`${Math.floor(Math.random()*12)+1}:${String(Math.floor(Math.random()*60)).padStart(2,'0')} ${Math.random()>0.5?'AM':'PM'}`,
+            type:isIncome?'income':'expense',
+            category:cats[i%cats.length],
+            timestamp:d.getTime()
+        });
+    }
+    txns.sort((a,b)=>b.timestamp-a.timestamp);
+    return txns;
+}
+App.transactions = generateTransactions();
+
+// ================================================================
+// UTILITY
+// ================================================================
+
+function formatCurrency(amount) {
+    const s = { AED:'AED', USD:'$', GBP:'£', INR:'₹' }[App.currency] || 'AED';
+    const n = typeof amount === 'number' ? amount : parseFloat(amount);
+    if (isNaN(n)) return `${s} 0`;
+    return `${s} ${n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+}
+
+// ================================================================
+// THEME
+// ================================================================
+
+function changeTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    App.theme = theme;
+    localStorage.setItem('fintell-theme', theme);
+    document.getElementById('themeSelect').value = theme;
+}
+
+// ================================================================
+// CURRENCY
+// ================================================================
+
+function setCurrency(cur) {
+    App.currency = cur;
+    document.querySelectorAll('.currency-selector button').forEach(b => {
+        b.classList.toggle('active', b.textContent === cur);
+    });
+    localStorage.setItem('fintell-currency', cur);
+    renderAll();
+}
+
+// ================================================================
+// NOTIFICATIONS
+// ================================================================
+
+function toggleNotifications() {
+    App.notifications = !App.notifications;
+    document.getElementById('notifToggle').className = 'toggle-switch' + (App.notifications ? ' active' : '');
+    localStorage.setItem('fintell-notif', App.notifications ? 'on' : 'off');
+}
+
+// ================================================================
+// TAB SWITCHING
+// ================================================================
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    const el = document.getElementById(`tab-${tab}`);
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.textContent.toLowerCase().includes(tab) || b.onclick?.toString().includes(tab)) {
+            b.classList.add('active');
+        }
+    });
+    const renderMap = {
+        transactions: () => renderTxPage(1),
+        budget: renderBudgets,
+        goals: renderGoals,
+        invest: renderInvestments,
+        bills: renderBills,
+        benefits: renderBenefits,
+        remittance: renderRemittance,
+        loans: renderLoans,
+        mortgage: renderMortgage,
+        fd: renderFD,
+        banks: renderBanks,
+        unique: renderUnique,
+        insurance: renderInsurance,
+        credit: renderCredit,
+        emergency: renderEmergency,
+        charts: renderCharts,
+        dashboard: renderDashboard
+    };
+    if (renderMap[tab]) renderMap[tab]();
+}
+
+// ================================================================
+// RENDER UNIQUE
+// ================================================================
+
+function renderUnique() {
+    const container = document.getElementById('uniqueContainer');
+    container.innerHTML = UNIQUE_FEATURES.map(f => `
+        <div class="unique-feature" style="border-left-color:${f.color};">
+            <div class="title"><i class="fas ${f.icon}" style="color:${f.color};"></i> ${f.title} <span class="tag">UNIQUE</span></div>
+            <div class="desc">${f.desc}</div>
+            <div class="saving">${f.saving}</div>
+        </div>
+    `).join('');
+}
+
+// ================================================================
+// RENDER DASHBOARD
+// ================================================================
+
+function renderDashboard() {
+    document.getElementById('totalBalance').textContent = formatCurrency(App.totalBalance);
+    document.getElementById('monthIncome').textContent = formatCurrency(App.monthIncome);
+    document.getElementById('monthExpense').textContent = formatCurrency(App.monthExpense);
+    document.getElementById('savingsRate').textContent = App.savingsRate + '%';
+    document.getElementById('creditScore').textContent = App.creditScore;
+    document.getElementById('portfolioValue').textContent = formatCurrency(App.portfolioValue);
+    document.getElementById('emergencyFund').textContent = formatCurrency(App.emergencyFund);
+    document.getElementById('totalDebt').textContent = formatCurrency(App.totalDebt);
+
+    const recent = App.transactions.slice(0,5);
+    document.getElementById('dashTxList').innerHTML = recent.map(tx => `
+        <div class="tx-item">
+            <div class="icon ${tx.type === 'income' ? 'green' : 'orange'}"><i class="fas ${tx.type === 'income' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></div>
+            <div class="details"><div class="title">${tx.title}</div><div class="meta">${tx.date} • ${tx.time}</div></div>
+            <div class="amount ${tx.type === 'income' ? 'positive' : 'negative'}">${tx.type === 'income' ? '+' : ''}${formatCurrency(tx.amount)}</div>
+        </div>
+    `).join('');
+
+    const alerts = [];
+    App.budgets.forEach(b => {
+        const spent = App.transactions.filter(t => t.category === b.name && t.type === 'expense').reduce((s,t) => s + Math.abs(t.amount), 0);
+        if (spent > b.limit * 0.8) alerts.push({ type: spent > b.limit ? 'warning' : 'info', msg:`${b.name}: ${formatCurrency(spent)} of ${formatCurrency(b.limit)}` });
+    });
+    document.getElementById('alertsContainer').innerHTML = alerts.length === 0 ?
+        `<div class="alert"><i class="fas fa-check-circle" style="color:var(--success);"></i> All clear!</div>` :
+        alerts.slice(0,3).map(a => `<div class="alert ${a.type === 'warning' ? 'warning' : ''}"><i class="fas ${a.type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i> ${a.msg}<button class="close" onclick="this.parentElement.remove()">×</button></div>`).join('');
+
+    document.getElementById('accountsContainer').innerHTML = App.accounts.map(a => `
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);cursor:pointer;" onclick="alert('${a.bank}')">
+            <div style="width:32px;height:32px;border-radius:50%;background:${a.balance>0?'var(--primary)':'var(--danger)'};color:white;display:flex;align-items:center;justify-content:center;font-size:12px;"><i class="fas ${a.type==='Credit'?'fa-credit-card':'fa-building'}"></i></div>
+            <div style="flex:1;"><div style="font-weight:600;font-size:12px;">${a.bank}</div><div style="font-size:10px;color:var(--text-secondary);">${a.number}</div></div>
+            <div style="font-weight:700;font-size:14px;color:${a.balance>0?'var(--success)':'var(--danger)'};">${formatCurrency(a.balance)}</div>
+        </div>
+    `).join('');
+
+    const dining = App.transactions.filter(t => t.category === 'Dining' && t.type === 'expense');
+    const total = dining.reduce((s,t) => s + Math.abs(t.amount), 0);
+    document.getElementById('aiInsight').textContent = `💡 You spent ${formatCurrency(total)} on dining this week. ${total > 300 ? 'Try cooking at home 2 more days!' : 'Great job!'}`;
+}
+
+// ================================================================
+// RENDER CHARTS
+// ================================================================
+
+let pieChart, barChart, lineChart;
+
+function renderCharts() {
+    const ctx1 = document.getElementById('pieChart').getContext('2d');
+    if (pieChart) pieChart.destroy();
+    pieChart = new Chart(ctx1, {
+        type:'pie',
+        data:{ labels:['Groceries','Dining','Utilities','Transport','Entertainment','Rent','Shopping'], datasets:[{ data:[2800,1200,1800,900,600,8500,1500], backgroundColor:['#38A169','#ED8936','#3182CE','#9F7AEA','#E53E3E','#00C8A8','#F6AD55'] }] },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } }
+    });
+
+    const ctx2 = document.getElementById('barChart').getContext('2d');
+    if (barChart) barChart.destroy();
+    barChart = new Chart(ctx2, {
+        type:'bar',
+        data:{ labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[{ label:'Expenses', data:[12000,13500,11000,14800,13800,14820], backgroundColor:'#3182CE' }] },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } }
+    });
+
+    const ctx3 = document.getElementById('lineChart').getContext('2d');
+    if (lineChart) lineChart.destroy();
+    lineChart = new Chart(ctx3, {
+        type:'line',
+        data:{ labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[
+            { label:'Income', data:[18000,19500,21000,20500,21800,22400], borderColor:'#38A169', tension:0.3, fill:false },
+            { label:'Expenses', data:[12000,13500,11000,14800,13800,14820], borderColor:'#E53E3E', tension:0.3, fill:false }
+        ]},
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:true, labels:{ boxWidth:10, fontSize:9 } } } }
+    });
+}
+
+// ================================================================
+// RENDER TRANSACTIONS
+// ================================================================
+
+function renderTxPage(page) {
+    App.txPage = page || 1;
+    const search = document.getElementById('txSearch').value.toLowerCase();
+    const filter = document.getElementById('txFilter').value;
+    let filtered = App.transactions.filter(t => {
+        return (t.title.toLowerCase().includes(search) || t.category.toLowerCase().includes(search)) &&
+            (filter === 'all' || t.type === filter);
+    });
+    const total = filtered.length;
+    const perPage = App.txPerPage;
+    const totalPages = Math.ceil(total / perPage);
+    const start = (App.txPage - 1) * perPage;
+    const pageData = filtered.slice(start, start + perPage);
+
+    document.getElementById('fullTxList').innerHTML = pageData.map(tx => `
+        <div class="tx-item">
+            <div class="icon ${tx.type === 'income' ? 'green' : 'orange'}"><i class="fas ${tx.type === 'income' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i></div>
+            <div class="details"><div class="title">${tx.title}</div><div class="meta">${tx.date} • ${tx.time} • ${tx.category}</div></div>
+            <div class="amount ${tx.type === 'income' ? 'positive' : 'negative'}">${tx.type === 'income' ? '+' : ''}${formatCurrency(tx.amount)}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('txCount').textContent = `${total} txns`;
+    let html = `<button onclick="renderTxPage(1)" ${App.txPage===1?'disabled':''}>«</button>`;
+    for (let i=1; i<=Math.min(totalPages,10); i++) {
+        html += `<button class="${i===App.txPage?'active':''}" onclick="renderTxPage(${i})">${i}</button>`;
+    }
+    if (totalPages > 10) html += `<span>...</span>`;
+    html += `<button onclick="renderTxPage(${totalPages})" ${App.txPage===totalPages?'disabled':''}>»</button>`;
+    document.getElementById('txPagination').innerHTML = html;
+}
+
+// ================================================================
+// BUDGET
+// ================================================================
+
+function addBudget() {
+    const name = document.getElementById('budgetName').value.trim();
+    const limit = parseFloat(document.getElementById('budgetLimit').value);
+    if (!name || !limit) { alert('Enter name and limit.'); return; }
+    App.budgets.push({ name, limit });
+    document.getElementById('budgetName').value = '';
+    document.getElementById('budgetLimit').value = '';
+    renderBudgets();
+    saveData();
+}
+
+function renderBudgets() {
+    const container = document.getElementById('budgetContainer');
+    if (App.budgets.length === 0) { container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:12px;">No budgets set.</p>'; return; }
+    container.innerHTML = App.budgets.map(b => {
+        const spent = App.transactions.filter(t => t.category === b.name && t.type === 'expense').reduce((s,t) => s + Math.abs(t.amount), 0);
+        const pct = Math.min((spent / b.limit) * 100, 100);
+        return `
+            <div class="budget-item">
+                <div style="font-weight:600;min-width:70px;font-size:13px;">${b.name}</div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${pct>90?'var(--danger)':'var(--success)'};"></div></div>
+                <div style="min-width:90px;text-align:right;font-weight:600;font-size:12px;">${formatCurrency(spent)} / ${formatCurrency(b.limit)} (${Math.round(pct)}%)</div>
+                <button onclick="removeBudget('${b.name}')" style="background:none;border:none;color:var(--danger);cursor:pointer;"><i class="fas fa-trash"></i></button>
+            </div>
+        `;
+    }).join('');
+}
+
+function removeBudget(name) { App.budgets = App.budgets.filter(b => b.name !== name); renderBudgets(); saveData(); }
+
+// ================================================================
+// GOALS
+// ================================================================
+
+function addGoal() {
+    const name = document.getElementById('goalName').value.trim();
+    const target = parseFloat(document.getElementById('goalTarget').value);
+    const saved = parseFloat(document.getElementById('goalSaved').value) || 0;
+    if (!name || !target) { alert('Enter name and target.'); return; }
+    App.goals.push({ name, target, saved });
+    document.getElementById('goalName').value = '';
+    document.getElementById('goalTarget').value = '';
+    document.getElementById('goalSaved').value = '';
+    renderGoals();
+    saveData();
+}
+
+function renderGoals() {
+    const container = document.getElementById('goalsContainer');
+    if (App.goals.length === 0) { container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:12px;">No goals.</p>'; return; }
+    container.innerHTML = App.goals.map(g => {
+        const pct = Math.min((g.saved / g.target) * 100, 100);
+        const circ = 2 * Math.PI * 26;
+        const offset = circ - (pct/100) * circ;
+        return `
+            <div class="goal-item">
+                <div class="circle">${Math.round(pct)}%<svg><circle cx="30" cy="30" r="26" fill="none" stroke="var(--text-light)" stroke-width="4"/><circle cx="30" cy="30" r="26" fill="none" stroke="${pct>=100?'var(--success)':'var(--primary)'}" stroke-width="4" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 0.8s;"/></svg></div>
+                <div style="font-weight:600;font-size:13px;">${g.name}</div>
+                <div style="font-size:11px;color:var(--text-secondary);">${formatCurrency(g.saved)} / ${formatCurrency(g.target)}</div>
+                <div style="margin-top:4px;"><button class="btn sm" onclick="addGoalProgress('${g.name}')">+ AED 100</button> <button onclick="removeGoal('${g.name}')" style="background:none;border:none;color:var(--danger);cursor:pointer;"><i class="fas fa-trash"></i></button></div>
+            </div>
+        `;
+    }).join('');
+}
+
+function addGoalProgress(name) { const g = App.goals.find(x => x.name === name); if (g) { g.saved += 100; renderGoals(); saveData(); } }
+function removeGoal(name) { App.goals = App.goals.filter(g => g.name !== name); renderGoals(); saveData(); }
+
+// ================================================================
+// INVESTMENTS
+// ================================================================
+
+function addInvestment() {
+    const name = document.getElementById('investName').value.trim();
+    const value = parseFloat(document.getElementById('investAmount').value);
+    const change = parseFloat(document.getElementById('investChange').value) || 0;
+    if (!name || !value) { alert('Enter name and value.'); return; }
+    App.investmentsData.push({ name, value, change });
+    document.getElementById('investName').value = '';
+    document.getElementById('investAmount').value = '';
+    document.getElementById('investChange').value = '';
+    renderInvestments();
+    saveData();
+    updatePortfolioValue();
+}
+
+function renderInvestments() {
+    const container = document.getElementById('investContainer');
+    if (App.investmentsData.length === 0) { container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:12px;">No investments.</p>'; return; }
+    container.innerHTML = App.investmentsData.map(inv => `
+        <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg);border-radius:var(--radius-sm);margin-bottom:3px;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px;">
+            <div><strong>${inv.name}</strong></div>
+            <div>${formatCurrency(inv.value)}</div>
+            <div class="${inv.change >= 0 ? 'up' : 'down'}">${inv.change >= 0 ? '+' : ''}${inv.change}%</div>
+            <button onclick="removeInvestment('${inv.name}')" style="background:none;border:none;color:var(--danger);cursor:pointer;"><i class="fas fa-trash"></i></button>
+        </div>
+    `).join('');
+    const total = App.investmentsData.reduce((s,i) => s + i.value, 0);
+    document.getElementById('investTotal').textContent = formatCurrency(total);
+}
+
+function removeInvestment(name) { App.investmentsData = App.investmentsData.filter(i => i.name !== name); renderInvestments(); saveData(); updatePortfolioValue(); }
+function updatePortfolioValue() { App.portfolioValue = App.investmentsData.reduce((s,i) => s + i.value, 0); document.getElementById('portfolioValue').textContent = formatCurrency(App.portfolioValue); }
+
+// ================================================================
+// BILLS
+// ================================================================
+
+function addBill() {
+    const name = document.getElementById('billName').value.trim();
+    const amount = parseFloat(document.getElementById('billAmount').value);
+    const date = document.getElementById('billDate').value;
+    if (!name || !amount || !date) { alert('Fill all fields.'); return; }
+    App.bills.push({ name, amount, date });
+    document.getElementById('billName').value = '';
+    document.getElementById('billAmount').value = '';
+    document.getElementById('billDate').value = '';
+    renderBills();
+    saveData();
+}
+
+function renderBills() {
+    const container = document.getElementById('billsContainer');
+    if (App.bills.length === 0) { container.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:12px;">No bills.</p>'; return; }
+    const sorted = [...App.bills].sort((a,b) => new Date(a.date) - new Date(b.date));
+    container.innerHTML = sorted.map(b => {
+        const days = Math.ceil((new Date(b.date) - new Date()) / (1000*60*60*24));
+        return `
+            <div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg);border-radius:var(--radius-sm);margin-bottom:3px;align-items:center;flex-wrap:wrap;gap:3px;font-size:13px;">
+                <div><strong>${b.name}</strong> <span style="font-size:10px;color:var(--text-secondary);">${b.date} (${days < 0 ? 'Overdue' : days + ' days'})</span></div>
+                <div style="font-weight:600;color:${days < 0 ? 'var(--danger)' : 'var(--primary)'};">${formatCurrency(b.amount)}</div>
+                <button onclick="removeBill('${b.name}')" style="background:none;border:none;color:var(--danger);cursor:pointer;"><i class="fas fa-trash"></i></button>
+            </div>
+        `;
+    }).join('');
+}
+
+function removeBill(name) { App.bills = App.bills.filter(b => b.name !== name); renderBills(); saveData(); }
+
+// ================================================================
+// BENEFITS
+// ================================================================
+
+function renderBenefits() {
+    const container = document.getElementById('benefitsContainer');
+    let html = '';
+    for (const [key, cat] of Object.entries(BILL_BENEFITS)) {
+        html += `
+            <div style="margin-bottom:12px;">
+                <h4 style="font-size:14px;font-weight:700;margin-bottom:4px;"><i class="fas fa-tag" style="color:var(--gold);"></i> ${cat.title}</h4>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    ${cat.bestCards.map(c => `
+                        <div class="benefit-card">
+                            <div class="card-name"><i class="fas fa-credit-card"></i> ${c.card} <span style="font-size:11px;font-weight:400;color:var(--text-secondary);">(${c.bank})</span></div>
+                            <div class="benefit-detail"><span class="tag ${c.tag}">${c.tag.toUpperCase()}</span> <strong>${c.benefit}</strong> — ${c.detail}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+}
+
+function calculateBenefit() {
+    const amount = parseFloat(document.getElementById('benefitAmount').value) || 1000;
+    const category = document.getElementById('benefitCategory').value;
+    const data = BILL_BENEFITS[category] || BILL_BENEFITS.all;
+    let html = `<div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px;"><div style="font-weight:700;margin-bottom:6px;font-size:14px;">📊 Based on ${formatCurrency(amount)}/month</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">`;
+    data.bestCards.forEach(c => {
+        const pct = parseFloat(c.benefit) || 0;
+        const earn = (amount * pct) / 100;
+        html += `
+            <div style="background:var(--card-bg);border-radius:var(--radius-sm);padding:6px 8px;border-left:3px solid ${c.tag==='cashback'?'var(--success)':c.tag==='points'?'var(--gold)':'#7B4CE8'};">
+                <div style="font-weight:600;font-size:12px;">${c.card}</div>
+                <div style="font-size:11px;color:var(--text-secondary);">${c.benefit}</div>
+                <div style="font-size:18px;font-weight:700;color:var(--primary);">${formatCurrency(earn)}<span style="font-size:11px;font-weight:400;color:var(--text-secondary);">/month</span></div>
+                <div style="font-size:11px;color:var(--text-secondary);">${formatCurrency(earn*12)}/year</div>
+            </div>
+        `;
+    });
+    const best = data.bestCards[0];
+    const bestPct = parseFloat(best.benefit) || 0;
+    html += `</div><div style="margin-top:6px;padding:6px;background:var(--primary-light);border-radius:var(--radius-sm);text-align:center;font-weight:600;font-size:13px;">🏆 Best: ${best.card} — Earn ${formatCurrency((amount*bestPct)/100)}/month</div></div>`;
+    document.getElementById('benefitResults').innerHTML = html;
+}
+
+// ================================================================
+// REMITTANCE
+// ================================================================
+
+function renderRemittance() {
+    const country = document.getElementById('remitCountry').value;
+    const amount = parseFloat(document.getElementById('remitAmount').value) || 1000;
+    const data = REMITTANCE_PROVIDERS[country];
+    if (!data) return;
+    const results = data.fees.map(p => {
+        const feeAmount = (amount * p.fee) / 100;
+        const netAmount = amount - feeAmount;
+        const received = netAmount * p.rate;
+        return { ...p, feeAmount, netAmount, received };
+    });
+    const best = results.reduce((a,b) => a.received > b.received ? a : b);
+    const worst = results.reduce((a,b) => a.received < b.received ? a : b);
+    const savings = worst.received - best.received;
+    let html = `
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:8px;margin-bottom:6px;font-size:12px;">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+                <div><strong>Sending:</strong> ${formatCurrency(amount)} → ${data.name}</div>
+                <div><strong>Best:</strong> ${best.name} — <span style="color:var(--success);font-weight:700;">${best.received.toFixed(2)} ${data.currency}</span></div>
+                <div><strong>Save:</strong> <span style="color:var(--success);font-weight:700;">${savings.toFixed(2)} ${data.currency}</span></div>
+            </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;">
+            ${results.map(p => `
+                <div style="background:${p === best ? 'var(--primary-light)' : 'var(--bg)'};border-radius:var(--radius-sm);padding:6px 8px;border:${p === best ? '2px solid var(--success)' : '1px solid var(--text-light)'};">
+                    <div style="font-weight:700;font-size:11px;">${p.name}</div>
+                    <div style="font-size:9px;color:var(--text-secondary);">Fee: ${p.fee}%</div>
+                    <div style="font-size:14px;font-weight:700;color:${p === best ? 'var(--success)' : 'var(--text-primary)'};">${p.received.toFixed(2)} ${data.currency}</div>
+                    ${p === best ? '<div style="font-size:8px;color:var(--success);font-weight:700;">🏆 BEST</div>' : ''}
+                </div>
+            `).join('')}
+        </div>
+    `;
+    document.getElementById('remittanceResults').innerHTML = html;
+}
+
+// ================================================================
+// CALCULATORS
+// ================================================================
+
+function calcEMI() {
+    const P = parseFloat(document.getElementById('emiAmount').value) || 0;
+    const r = (parseFloat(document.getElementById('emiRate').value) || 0) / 100 / 12;
+    const n = parseFloat(document.getElementById('emiTenure').value) || 1;
+    const emi = P * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
+    document.getElementById('emiResult').innerHTML = `<div class="big">${formatCurrency(emi || 0)}</div><div class="small">Monthly EMI</div>`;
+}
+
+function calcMortgage() {
+    const value = parseFloat(document.getElementById('mortgageValue').value) || 0;
+    const downPct = parseFloat(document.getElementById('mortgageDown').value) || 0;
+    const rate = (parseFloat(document.getElementById('mortgageRate').value) || 0) / 100 / 12;
+    const years = parseFloat(document.getElementById('mortgageTenure').value) || 1;
+    const loan = value * (1 - downPct/100);
+    const n = years * 12;
+    const emi = loan * rate * Math.pow(1+rate, n) / (Math.pow(1+rate, n) - 1);
+    document.getElementById('mortgageResult').innerHTML = `<div class="big">${formatCurrency(emi || 0)}</div><div class="small">Monthly Payment</div>`;
+}
+
+function calcFD() {
+    const P = parseFloat(document.getElementById('fdAmount').value) || 0;
+    const r = (parseFloat(document.getElementById('fdRate').value) || 0) / 100 / 12;
+    const n = parseFloat(document.getElementById('fdTenure').value) || 1;
+    const maturity = P * Math.pow(1+r, n);
+    document.getElementById('fdResult').innerHTML = `<div class="big">${formatCurrency(maturity || 0)}</div><div class="small">Maturity Amount</div>`;
+}
+
+function calcSavings() {
+    const target = parseFloat(document.getElementById('savingsTarget').value) || 0;
+    const monthly = parseFloat(document.getElementById('savingsMonthly').value) || 1;
+    const current = parseFloat(document.getElementById('savingsCurrent').value) || 0;
+    const remaining = target - current;
+    const months = remaining > 0 ? Math.ceil(remaining / monthly) : 0;
+    document.getElementById('savingsResult').innerHTML = `<div class="big">${months} months</div><div class="small">Time to reach goal</div>`;
+}
+
+function calcCC() {
+    const balance = parseFloat(document.getElementById('ccBalance').value) || 0;
+    const rate = (parseFloat(document.getElementById('ccRate').value) || 0) / 100 / 12;
+    const payment = parseFloat(document.getElementById('ccPayment').value) || 1;
+    let remaining = balance, months = 0;
+    while (remaining > 0 && months < 600) { remaining = remaining + remaining*rate - payment; months++; if (remaining < 0) remaining = 0; }
+    document.getElementById('ccResult').innerHTML = `<div class="big">${months} months</div><div class="small">Time to pay off</div>`;
+}
+
+function calcInvestment() {
+    const initial = parseFloat(document.getElementById('invInitial').value) || 0;
+    const monthly = parseFloat(document.getElementById('invMonthly').value) || 0;
+    const rate = (parseFloat(document.getElementById('invRate').value) || 0) / 100 / 12;
+    const years = parseFloat(document.getElementById('invYears').value) || 1;
+    const n = years * 12;
+    const fv = initial * Math.pow(1+rate, n) + monthly * ((Math.pow(1+rate, n) - 1) / rate);
+    document.getElementById('invResult').innerHTML = `<div class="big">${formatCurrency(fv || 0)}</div><div class="small">Future Value</div>`;
+}
+
+function calcSalary() {
+    const annual = parseFloat(document.getElementById('salaryAnnual').value) || 0;
+    const hours = parseFloat(document.getElementById('salaryHours').value) || 1;
+    const weeks = parseFloat(document.getElementById('salaryWeeks').value) || 1;
+    const hourly = annual / (hours * weeks);
+    document.getElementById('salaryResult').innerHTML = `<div class="big">${formatCurrency(hourly || 0)}</div><div class="small">Hourly Rate</div>`;
+}
+
+// ================================================================
+// LOANS, MORTGAGE, FD, BANKS, INSURANCE, CREDIT, EMERGENCY
+// ================================================================
+
+function renderLoans() {
+    const sorted = [...LOAN_DATA].sort((a,b) => a.rate - b.rate);
+    document.getElementById('loanBody').innerHTML = sorted.map(l => `
+        <tr><td><strong>${l.bank}</strong></td><td class="${l.rate === Math.min(...LOAN_DATA.map(x=>x.rate))?'best':''}">${l.rate}%</td><td>${l.type}</td><td>${l.maxLoan}</td><td>${l.minSalary}</td><td>${l.fee}</td></tr>
+    `).join('');
+}
+
+function renderMortgage() {
+    document.getElementById('mortgageBody').innerHTML = MORTGAGE_DATA.map(m => `
+        <tr><td><strong>${m.bank}</strong></td><td>${m.product}</td><td>${m.rate}</td><td>${m.tenure}</td><td>${m.maxLoan}</td></tr>
+    `).join('');
+    document.getElementById('eiborContainer').innerHTML = EIBOR_DATA.map(e => `
+        <div style="background:var(--bg);padding:10px;border-radius:var(--radius-sm);text-align:center;">
+            <div style="font-weight:600;font-size:12px;">${e.tenor}</div>
+            <div style="font-size:18px;font-weight:700;color:var(--primary);">${e.rate}</div>
+        </div>
+    `).join('');
+}
+
+function renderFD() {
+    document.getElementById('fdBody').innerHTML = FD_DATA.map(f => `
+        <tr><td><strong>${f.bank}</strong></td><td>${f.product}</td><td class="${parseFloat(f.rate) === Math.max(...FD_DATA.map(x=>parseFloat(x.rate)))?'best':''}">${f.rate}</td><td>${f.minDeposit}</td><td>${f.tenor}</td></tr>
+    `).join('');
+}
+
+function renderBanks() {
+    document.getElementById('bankCount').textContent = BANK_DATA.local.length + ' local';
+    document.getElementById('banksContainer').innerHTML = BANK_DATA.local.map(b => `
+        <div style="padding:10px;background:var(--bg);border-radius:var(--radius-sm);">
+            <div style="font-weight:600;font-size:13px;">${b.name}</div>
+            <div style="display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;">
+                <span class="bank-tag">${b.type}</span>
+                ${b.islamic ? '<span class="bank-tag islamic">Islamic Window</span>' : ''}
+            </div>
+        </div>
+    `).join('');
+    document.getElementById('foreignBanksContainer').innerHTML = BANK_DATA.foreign.map(f =>
+        `<span style="padding:4px 12px;background:var(--bg);border-radius:50px;font-size:11px;font-weight:500;">🏦 ${f}</span>`
+    ).join('');
+}
+
+function renderInsurance() {
+    const container = document.getElementById('insuranceContainer');
+    container.innerHTML = INSURANCE_DATA.map(i => `
+        <div style="display:flex;justify-content:space-between;padding:5px 10px;background:var(--bg);border-radius:var(--radius-sm);margin-bottom:3px;align-items:center;flex-wrap:wrap;gap:3px;font-size:12px;">
+            <div><strong>${i.name}</strong> <span style="font-size:10px;color:var(--text-secondary);">${i.type}</span></div>
+            <div><span style="color:var(--gold);">${'★'.repeat(Math.floor(i.rating))}</span> ${i.rating}</div>
+            <div style="font-weight:700;color:var(--success);">${i.price}</div>
+        </div>
+    `).join('');
+}
+
+function renderCredit() {
+    const container = document.getElementById('creditContainer');
+    document.getElementById('creditScoreBadge').textContent = App.creditScore;
+    const score = App.creditScore;
+    const level = score >= 700 ? 'Excellent' : score >= 650 ? 'Good' : score >= 600 ? 'Fair' : 'Needs Improvement';
+    const color = score >= 700 ? 'var(--success)' : score >= 650 ? 'var(--warning)' : 'var(--danger)';
+    container.innerHTML = `
+        <div style="text-align:center;padding:10px;">
+            <div style="font-size:44px;font-weight:900;color:${color};">${score}</div>
+            <div style="font-size:16px;font-weight:700;color:${color};">${level}</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">💡 Pay bills on time, keep credit utilization under 30%</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;">
+                <div style="background:var(--bg);padding:6px;border-radius:var(--radius-sm);">
+                    <div style="font-size:9px;color:var(--text-secondary);">Payment History</div>
+                    <div style="font-weight:700;font-size:14px;">98%</div>
+                </div>
+                <div style="background:var(--bg);padding:6px;border-radius:var(--radius-sm);">
+                    <div style="font-size:9px;color:var(--text-secondary);">Credit Usage</div>
+                    <div style="font-weight:700;font-size:14px;">32%</div>
+                </div>
+                <div style="background:var(--bg);padding:6px;border-radius:var(--radius-sm);">
+                    <div style="font-size:9px;color:var(--text-secondary);">Credit Age</div>
+                    <div style="font-weight:700;font-size:14px;">4.2 yrs</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderEmergency() {
+    const container = document.getElementById('emergencyContainer');
+    const target = 18000;
+    const current = App.emergencyFund;
+    const pct = Math.min((current / target) * 100, 100);
+    const months = Math.ceil((target - current) / 1500);
+    container.innerHTML = `
+        <div style="text-align:center;padding:8px;">
+            <div style="font-size:11px;color:var(--text-secondary);">Goal: ${formatCurrency(target)}</div>
+            <div style="position:relative;height:18px;background:var(--bg);border-radius:50px;margin:6px 0;overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--success),var(--primary));border-radius:50px;transition:width 0.8s;"></div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:var(--text-primary);">${Math.round(pct)}%</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <span>Saved: ${formatCurrency(current)}</span>
+                <span>Goal: ${formatCurrency(target)}</span>
+            </div>
+            <div style="margin-top:4px;font-size:12px;color:var(--text-secondary);">💡 ${months > 0 ? `${months} months to go` : '🎉 Goal reached!'}</div>
+            <button class="btn success sm" style="margin-top:6px;" onclick="alert('Auto-transfer set up! AED 1,500/month')"><i class="fas fa-auto"></i> Auto-Save</button>
+        </div>
+    `;
+}
+
+// ================================================================
+// CHATBOT
+// ================================================================
+
+function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+    const container = document.getElementById('chatContainer');
+    container.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+    let reply = "Ask me about: loans, remittance, savings, budget, cards, insurance, credit score, emergency fund, or any unique feature!";
+    const lower = msg.toLowerCase();
+    if (lower.includes('loan')) {
+        const best = LOAN_DATA.sort((a,b) => a.rate - b.rate)[0];
+        reply = `💰 Cheapest loan: ${best.bank} at ${best.rate}% (${best.type}). Max: ${best.maxLoan}. Min salary: ${best.minSalary}.`;
+    } else if (lower.includes('remit') || lower.includes('send money')) {
+        reply = `💸 Use Wise or Remitly for best rates. Save 3-5% vs banks! Check the Remit tab.`;
+    } else if (lower.includes('saving') || lower.includes('save')) {
+        reply = `💰 Start with AED 500/month — in 1 year you'll have AED 6,000! Set a goal in the Goals tab.`;
+    } else if (lower.includes('card') || lower.includes('cashback')) {
+        reply = `💳 Best overall: Emirates NBD Duo with 5% cashback. Check the Benefits tab!`;
+    } else if (lower.includes('emergency')) {
+        reply = `🚨 Build an emergency fund equal to 3-6 months of expenses. You're at ${formatCurrency(App.emergencyFund)}. Goal: ${formatCurrency(18000)}.`;
+    } else if (lower.includes('credit score')) {
+        reply = `📊 Your credit score is ${App.creditScore} (Excellent). Pay bills on time to maintain it!`;
+    } else if (lower.includes('insurance')) {
+        reply = `🛡️ Best health insurance: Oman Insurance at AED 850/year. Check the Insurance tab!`;
+    } else if (lower.includes('balance')) {
+        reply = `💰 Your total balance is ${formatCurrency(App.totalBalance)} across all accounts.`;
+    } else if (lower.includes('fd')) {
+        const best = FD_DATA.sort((a,b) => parseFloat(b.rate) - parseFloat(a.rate))[0];
+        reply = `📈 Best FD: ${best.bank} ${best.product} at ${best.rate}. Min deposit: ${best.minDeposit}.`;
+    } else if (lower.includes('unique')) {
+        reply = `🌟 We have 50+ unique features! Salary Negotiation, Fine Fighter, Contract Scanner, Digital Will, and more! Check the Unique Features tab!`;
+    }
+    setTimeout(() => {
+        container.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+        container.scrollTop = container.scrollHeight;
+    }, 200);
+    container.scrollTop = container.scrollHeight;
+}
+
+// ================================================================
+// EXPORT
+// ================================================================
+
+function exportData() {
+    let csv = 'Date,Title,Category,Amount (AED)\n';
+    App.transactions.forEach(t => { csv += `${t.date},${t.title},${t.category},${t.amount}\n`; });
+    const blob = new Blob([csv], { type:'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `fintell-transactions-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    alert('📊 CSV exported!');
+}
+
+// ================================================================
+// REFERRAL
+// ================================================================
+
+function copyReferral() {
+    const code = document.getElementById('referralCode').textContent;
+    navigator.clipboard.writeText(code).then(() => alert('✅ Copied!')).catch(() => prompt('Copy:', code));
+}
+
+// ================================================================
+// SAVE / LOAD
+// ================================================================
+
+function saveData() {
+    const data = { budgets:App.budgets, goals:App.goals, investments:App.investmentsData, bills:App.bills, transactions:App.transactions, recurring:App.recurring, accounts:App.accounts, emergencyFund:App.emergencyFund };
+    try { localStorage.setItem('fintell-data', JSON.stringify(data)); } catch(e) {}
+}
+
+function loadData() {
+    try {
+        const raw = localStorage.getItem('fintell-data');
+        if (raw) { const data = JSON.parse(raw); Object.assign(App, data); if (!App.transactions || App.transactions.length === 0) App.transactions = generateTransactions(); }
+    } catch(e) {}
+}
+
+// ================================================================
+// RENDER ALL
+// ================================================================
+
+function renderAll() {
+    renderDashboard();
+    renderTxPage(1);
+    renderBudgets();
+    renderGoals();
+    renderInvestments();
+    renderBills();
+    renderBenefits();
+    renderRemittance();
+    renderLoans();
+    renderMortgage();
+    renderFD();
+    renderBanks();
+    renderUnique();
+    renderInsurance();
+    renderCredit();
+    renderEmergency();
+    renderCharts();
+    calcEMI(); calcMortgage(); calcFD(); calcSavings(); calcCC(); calcInvestment(); calcSalary();
+}
+
+// ================================================================
+// NOTIFICATIONS
+// ================================================================
+
+function setupNotifications() {
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+    setInterval(() => {
+        if (!App.notifications) return;
+        const today = new Date();
+        App.bills.forEach(b => {
+            const d = new Date(b.date);
+            const diff = Math.ceil((d - today) / (1000*60*60*24));
+            if (diff === 1 && 'Notification' in window && Notification.permission === 'granted') {
+                new Notification('💡 Bill Reminder', { body:`${b.name} of ${formatCurrency(b.amount)} due tomorrow!` });
+            }
+        });
+    }, 60000);
+}
+
+// ================================================================
+// INIT
+// ================================================================
+
+function init() {
+    loadData();
+    const theme = localStorage.getItem('fintell-theme') || 'light';
+    changeTheme(theme);
+    const currency = localStorage.getItem('fintell-currency') || 'AED';
+    setCurrency(currency);
+    const notif = localStorage.getItem('fintell-notif');
+    if (notif === 'off') { App.notifications = false; document.getElementById('notifToggle').className = 'toggle-switch'; }
+    renderAll();
+    setupNotifications();
+    setInterval(saveData, 30000);
+    console.log('🧠 FINTELL PRO ULTIMATE Loaded!');
+    console.log(`📊 ${App.transactions.length} transactions, ${App.budgets.length} budgets, ${App.goals.length} goals`);
+    console.log(`🌟 ${UNIQUE_FEATURES.length} Unique Features!`);
+    console.log('💎 Ready to sell for AED 200,000 - 500,000+');
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
